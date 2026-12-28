@@ -1,0 +1,27 @@
+{
+  "name": "devi-jewellers-supabase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode supabase",
+    "build": "tsc --noEmit && vite build --mode supabase",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@stripe/react-stripe-js": "*",
+    "@stripe/stripe-js": "*",
+    "pg": "^8.23.1",
+    "react": "*",
+    "react-dom": "*",
+    "stripe": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "*",
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "typescript": "*",
+    "vite": "*"
+  }
+}
