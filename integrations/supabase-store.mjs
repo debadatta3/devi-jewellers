@@ -15,7 +15,7 @@ function photoUrl(row,base){
 }
 function product(row,base){
   const price=Number(row.price_paise);
-  const category=row.style==="Ring"?"Rings":row.style;
+  const category=row.style;
   return {id:row.id,name:row.name,category,description:row.description||"",metal_group:row.metal,audience:row.audience,
     new_arrival:row.new_arrival?1:0,active:1,price,image:photoUrl(row,base),
     variants:[{id:"sb-"+row.id,product_id:row.id,metal:row.metal,gemstone:"None",size:"Standard",price,stock:row.stock}]};

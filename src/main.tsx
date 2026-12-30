@@ -64,7 +64,7 @@ function App(){
   function go(p:string){history.pushState({}, "",routeUrl(p));setPath(p);setModal("");window.scrollTo(0,0)}
 
   function browse(c="All"){
-    setFilter(["Rings","Ring","Earrings","Payal","Toe ring","Necklaces"].includes(c)?c:"All");
+    setFilter(styles.includes(c)?c:"All");
     setGroup(["Gold","Silver"].includes(c)?c:"All");
     setAudience(["Women","Men","Kids"].includes(c)?c:"All");
     setArrival(c==="New arrivals");setModal("");if(path!=="/"){history.pushState({},"",routeUrl("/"));setPath("/")}setTimeout(()=>document.getElementById("collection")?.scrollIntoView({behavior:"smooth"}),30)}
@@ -90,6 +90,7 @@ function App(){
 
   const product=path.startsWith("/products/")?products.find(p=>p.id===decodeURIComponent(path.slice(10))):undefined;
 
+  const styles=useMemo(()=>Array.from(new Set(products.map(p=>p.category).filter(Boolean))).sort((a,b)=>a.localeCompare(b)),[products]);
   const filtered=products.filter(p=>
     (group==="All"||p.metal_group===group) &&
     (audience==="All"||p.audience===audience) &&
@@ -175,7 +176,7 @@ function App(){
           <div className="filter-row"><strong>Collection</strong>{["All","Gold","Silver"].map(c=><button key={c} aria-pressed={group===c} className={group===c?"selected":""} onClick={()=>setGroup(c)}>{c}</button>)}
             <button aria-pressed={arrival} className={arrival?"selected":""} onClick={()=>setArrival(!arrival)}>New arrivals</button></div>
           <div className="filter-row"><strong>For</strong>{["All","Women","Men","Kids"].map(c=><button key={c} aria-pressed={audience===c} className={audience===c?"selected":""} onClick={()=>setAudience(c)}>{c}</button>)}</div>
-          <div className="filter-row"><strong>Style</strong>{["All","Earrings","Payal","Ring","Toe ring","Necklaces"].map(c=><button key={c} aria-pressed={filter===c} className={filter===c?"selected":""} onClick={()=>setFilter(c)}>{c}</button>)}</div>
+          <div className="filter-row"><strong>Style</strong>{["All",...styles].map(c=><button key={c} aria-pressed={filter===c} className={filter===c?"selected":""} onClick={()=>setFilter(c)}>{c}</button>)}</div>
         </div>
         {loading?<div className="grid">{[1,2,3,4].map(i=><div className="skeleton" key={i}/>)}</div>:error?<div role="alert">{error} <button onClick={()=>void refresh()}>Retry</button></div>:<div className="grid">{filtered.length?filtered.map(card):<p>No pieces match these filters. <button className="text-link" onClick={()=>{setGroup("All");setAudience("All");setFilter("All");setArrival(false)}}>Clear filters</button></p>}</div>}
 
@@ -223,7 +224,7 @@ function App(){
 
     {modal==="saved"&&<Modal title="Your wishlist" onClose={()=>setModal("")}><div className="search-results">{products.filter(p=>saved.includes(p.id)).map(p=><button key={p.id} onClick={()=>go("/products/"+p.id)}><img src={asset(p.image)} alt=""/><span>{p.name}</span><Icon name="chevron" size={16}/></button>)}</div>{!saved.length&&<p>Save pieces using the heart on any product.</p>}</Modal>}
 
-    {modal==="menu"&&<Modal title="Browse" onClose={()=>setModal("")}><div className="mobile-links">{["All","Gold","Silver","Women","Men","Kids","New arrivals","Earrings","Payal","Ring","Toe ring"].map(c=><button key={c} onClick={()=>browse(c)}>{c}</button>)}<button onClick={()=>setModal("saved")}>Wishlist</button></div></Modal>}
+    {modal==="menu"&&<Modal title="Browse" onClose={()=>setModal("")}><div className="mobile-links">{["All","Gold","Silver","Women","Men","Kids","New arrivals",...styles].map(c=><button key={c} onClick={()=>browse(c)}>{c}</button>)}<button onClick={()=>setModal("saved")}>Wishlist</button></div></Modal>}
 
     <footer className="footer">
       <div className="container">
